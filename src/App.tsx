@@ -1,17 +1,25 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Login } from './components/Login';
 import { Dashboard } from './components/Dashboard';
+import type { Session } from './types';
+import { loadSession, saveSession } from './lib/storage';
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [session, setSession] = useState<Session | null>(loadSession);
 
-  const handleLogin = (success: boolean) => {
-    setIsAuthenticated(success);
+  const handleLogin = (s: Session) => {
+    saveSession(s);
+    setSession(s);
+  };
+
+  const handleLogout = () => {
+    saveSession(null);
+    setSession(null);
   };
 
   return (
     <div className="min-h-screen bg-gray-900">
-      {!isAuthenticated ? <Login onLogin={handleLogin} /> : <Dashboard />}
+      {session ? <Dashboard session={session} onLogout={handleLogout} /> : <Login onLogin={handleLogin} />}
     </div>
   );
 }
