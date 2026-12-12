@@ -58,6 +58,8 @@ A person's status is **Critical** if they have any critical alert, **Warning** i
 
 React 18, TypeScript, Tailwind CSS, Vite, Lucide icons. No backend.
 
+Originally scaffolded with bolt.new.
+
 ## Getting started
 
 Requires Node.js 18 or newer.
