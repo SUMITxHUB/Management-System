@@ -67,9 +67,9 @@ export function PersonnelDetailModal({ person: p, alerts, canEdit, onEdit, onChe
 
         {alerts.length > 0 ? (
           <ul className="space-y-2">
-            {alerts.map((a, i) => (
+            {alerts.map((a) => (
               <li
-                key={i}
+                key={a.message}
                 className={`flex items-center gap-2 text-sm p-2 rounded border ${
                   a.level === 'critical'
                     ? 'bg-red-900/20 border-red-700 text-red-300'
