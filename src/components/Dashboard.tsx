@@ -245,8 +245,8 @@ export function Dashboard({ session, onLogout }: DashboardProps) {
             <p className="text-sm text-gray-400">All personnel are within thresholds.</p>
           ) : (
             <ul className="space-y-2 max-h-64 overflow-y-auto pr-1">
-              {alerts.map((a, i) => (
-                <li key={i}>
+              {alerts.map((a) => (
+                <li key={`${a.personId}-${a.message}`}>
                   <button
                     onClick={() => setDetailId(a.personId)}
                     className={`w-full text-left text-sm p-2.5 rounded-lg border ${
